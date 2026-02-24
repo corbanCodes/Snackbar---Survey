@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snack Bar Survey - Win a $50 Gift Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #35DCC8;
+      --teal-dark: #2cb8a7;
+      --bg-dark: #1a1a2e;
+      --bg-card: #252542;
+      --bg-input: #1e1e36;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0b8;
+      --border: #3a3a5c;
+      --error: #ff6b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16162a 50%, #1a1a2e 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .logo {
+      width: 180px;
+      height: auto;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .gift-card-banner {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: #1a1a2e;
+      padding: 16px 24px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+
+    .section {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: attr(data-step);
+      background: var(--teal);
+      color: var(--bg-dark);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .question {
+      margin-bottom: 28px;
+    }
+
+    .question:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .question-label .required {
+      color: var(--error);
+      margin-left: 4px;
+    }
+
+    .question.error .question-label {
+      color: var(--error);
+    }
+
+    .question.error .options,
+    .question.error input,
+    .question.error textarea {
+      border-color: var(--error);
+    }
+
+    .error-message {
+      color: var(--error);
+      font-size: 0.85rem;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .question.error .error-message {
+      display: block;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 4px;
+      margin: -4px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-input);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid var(--border);
+    }
+
+    .option:hover {
+      border-color: var(--teal);
+      background: rgba(53, 220, 200, 0.05);
+    }
+
+    .option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option span {
+      font-size: 0.95rem;
+    }
+
+    .option.selected {
+      border-color: var(--teal);
+      background: rgba(53, 220, 200, 0.1);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    textarea::placeholder {
+      color: var(--text-secondary);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .other-input {
+      margin-top: 8px;
+      display: none;
+    }
+
+    .other-input.visible {
+      display: block;
+    }
+
+    .submit-section {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .submit-btn {
+      background: var(--teal);
+      color: var(--bg-dark);
+      border: none;
+      padding: 16px 48px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .submit-btn:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(53, 220, 200, 0.3);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .validation-error {
+      background: rgba(255, 107, 107, 0.1);
+      border: 1px solid var(--error);
+      color: var(--error);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      display: none;
+      text-align: center;
+    }
+
+    .validation-error.visible {
+      display: block;
+    }
+
+    .hint {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 24px 16px;
+      }
+
+      .section {
+        padding: 24px 20px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .gift-card-banner {
+        padding: 14px 20px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 68" fill="none"><path d="M255.061 59.5532C254.019 58.3384 253.065 56.9501 251.85 55.8221C250.375 54.2603 249.594 55.5618 248.119 56.1692C244.995 57.384 243.781 55.2148 243.347 52.5249C243.26 51.744 243.26 50.8763 243.347 50.0954C243.781 48.6203 244.562 47.232 245.429 45.9304C245.95 44.976 247.512 43.9348 246.384 42.8935C245.603 41.8523 244.648 40.8111 243.434 40.1169C241.611 39.7698 239.789 39.8566 238.054 38.9889C237.794 38.3815 237.62 37.7741 237.62 37.08C237.62 36.2991 234.41 32.9151 233.802 33.6092C233.889 34.6504 233.715 35.7784 233.542 36.8197C233.108 40.6375 231.893 44.5421 229.03 47.3188C226.08 50.1821 221.741 52.7852 217.663 50.5292C216.709 48.9674 216.362 46.9717 216.622 45.1495C217.143 44.6289 217.663 44.1083 217.837 43.4141C217.663 41.4184 215.494 39.8566 213.932 38.8154C208.726 35.5181 196.318 41.5052 201.437 48.0997C198.921 48.7938 196.318 49.2277 193.715 49.488C195.711 46.3643 197.012 42.5464 196.405 38.8154C196.318 38.3815 196.231 38.0344 196.144 37.6006C194.322 33.0018 189.723 30.0517 184.778 30.2252C185.125 29.8781 185.472 29.4443 185.819 29.0972C188.509 26.6677 190.938 23.1101 189.463 19.5526C188.075 16.8627 185.645 14.867 182.869 13.9126C182.261 13.6523 181.654 13.392 180.96 13.3052C180.526 13.2184 180.092 13.2184 179.571 13.1317C178.357 13.0449 177.055 13.0449 175.754 13.3052C169.506 13.9994 161.523 16.8627 159.267 20.8541C159.267 20.9409 159.354 21.1144 159.354 21.2012C159.267 21.288 159.267 21.288 159.181 21.3747C158.573 22.3292 160.569 23.8911 161.176 24.5852C161.437 24.8455 163.085 26.1471 162.912 25.1058C167.25 19.8129 178.01 15.8215 185.038 17.3834C185.385 22.8498 179.224 27.1883 173.584 30.8326C173.671 29.9649 173.845 29.184 173.931 28.3163C174.018 26.8412 174.539 25.1926 173.845 23.891C173.758 23.2837 169.333 19.1187 170.374 21.4615C170.114 25.6264 169.419 29.7046 168.986 33.7827C168.118 34.3034 167.337 34.824 166.556 35.3446C166.383 35.8652 167.424 37.1667 168.552 38.1212C168.465 39.0757 168.465 39.9434 168.378 40.8978C168.118 44.0215 167.771 46.8849 168.812 49.2277C168.639 49.2277 168.465 49.2277 168.291 49.3144C168.205 49.3144 168.205 49.3144 168.118 49.3144C165.862 49.3144 163.172 49.2277 161.263 50.7028C160.482 51.3101 159.788 52.0043 159.007 52.6117C154.842 55.5618 148.682 55.128 144.17 53.1323C141.133 51.8308 138.356 49.3144 136.1 46.9717C135.753 46.3643 135.319 45.8437 134.885 45.3231C134.885 45.1495 134.972 44.8892 134.972 44.7157C141.393 40.8111 148.161 36.6461 152.413 30.312C153.801 27.5354 154.061 27.1883 151.718 25.0191C151.545 24.8455 149.983 23.3704 149.81 23.9778C149.115 26.4941 147.467 28.5766 145.558 30.4855C143.389 32.6547 141.046 34.5637 138.53 36.2991C139.744 32.6547 139.918 29.0104 137.488 26.2338C136.274 25.1058 134.625 22.6763 132.803 23.3704C130.113 26.0603 129.939 37.6874 129.939 41.6787C129.853 41.8523 129.679 42.0258 129.592 42.1994C129.419 42.2861 129.332 42.3729 129.245 42.5464C125.08 47.6658 114.755 54.9544 108.681 53.3926C108.854 49.6615 112.672 48.0129 115.362 46.1908C116.23 45.9304 115.449 45.0628 115.102 44.6289C114.147 43.6744 113.019 41.9391 111.544 42.1126C109.375 42.6332 107.553 44.1951 106.251 45.9304C103.388 49.0541 99.4834 52.5249 94.9714 51.6572C94.5375 49.7483 94.5375 47.7526 94.7111 45.7569C94.9714 45.2363 95.0581 44.8024 94.7978 44.3686C95.492 41.3317 91.6741 38.0344 88.9843 37.3403C85.6003 36.9932 82.2163 38.9021 79.9603 41.2449C76.9234 44.3686 78.4852 48.2732 81.5221 50.7028C78.572 52.1778 75.1012 52.872 71.8907 51.744C70.2421 44.8892 64.4286 36.6461 59.3092 46.3643C58.7886 43.848 57.2267 41.3317 57.6606 38.6418C57.6606 38.5551 57.6606 38.3815 57.5738 38.2948C57.5738 37.8609 57.6606 37.5138 57.6606 37.08C57.3135 31.44 52.5412 27.2751 48.2027 24.2381C40.22 19.2055 29.9812 19.2055 20.7836 21.288C22.4323 19.7261 24.2544 18.251 25.9898 16.6892C28.4193 14.6067 30.9356 12.5243 33.6255 10.8757C39.092 8.18581 44.6452 5.58273 50.6323 4.28119C50.1117 4.88858 49.591 5.49596 49.0704 6.10335C48.8969 6.27689 48.6366 6.45043 48.7234 6.7975C49.3307 8.09904 50.5455 9.22704 51.7603 10.008C52.0206 10.0947 52.3677 10.4418 52.5412 10.0947C53.5824 8.7932 54.884 7.6652 55.3178 6.01658C56.012 4.80181 54.9707 3.67381 54.1898 2.80612C52.7147 1.07073 50.6323 -0.230808 48.3763 0.289808C41.0877 0.723654 7.42117 16.2554 8.98302 24.2381C11.5861 28.4031 13.5818 29.0104 18.0938 27.0147C27.4649 23.6307 38.311 22.3292 47.7689 25.9735C49.7646 26.6677 51.1529 27.6221 52.1941 28.6634C53.0618 30.0517 53.2354 31.7003 52.628 33.2621C52.4544 34.0431 52.1941 34.824 51.9338 35.6049C51.4132 36.6461 50.8926 37.7741 50.2852 38.8154C43.604 48.36 32.5843 54.8677 21.6513 58.4252C21.0439 58.5988 20.4366 58.8591 19.8292 59.1194C15.8378 60.3341 11.6729 61.2018 7.50794 61.7225C8.02856 59.8135 9.41687 58.3385 10.7184 56.8634C10.8919 56.6898 11.1523 56.4295 11.239 56.1692C11.239 56.0824 11.1523 55.8221 11.0655 55.7354C11.1523 55.5618 11.0655 55.3015 10.9787 55.128C10.8052 54.8677 10.7184 54.6074 10.5449 54.3471C10.5449 54.0868 10.1978 53.5661 10.111 53.5661C9.76394 53.1323 9.41687 52.6984 8.98302 52.2646C8.37563 51.744 7.59471 50.7895 6.72702 50.7895C5.51225 51.5704 4.38425 52.5249 3.34302 53.5661C1.6944 55.128 0.306091 57.5575 1.34732 59.8135C2.73563 62.1563 4.81809 64.2388 7.42117 65.1932C7.76825 65.3668 8.02856 65.5403 8.37563 65.6271C8.72271 65.7138 9.06979 65.8006 9.41687 65.8006C10.1978 66.0609 11.0655 66.1477 12.0199 65.9741C16.3584 65.8006 21.2175 64.7594 26.0766 63.1108C27.2046 62.8504 28.2458 62.6769 29.3738 62.4166C33.799 60.9415 39.3523 58.3385 44.1246 55.128C49.1572 52.4381 53.5824 48.9674 55.9252 44.1951C56.7061 48.2732 56.7929 52.4381 57.4003 56.5163C58.1812 57.6443 59.1357 58.5988 60.2637 59.3797C60.3504 59.3797 60.871 59.7268 60.9578 59.5532C61.1314 58.512 61.2181 57.4708 61.3917 56.5163C61.999 52.4381 63.2138 47.4055 67.3787 45.5834C69.0274 53.3926 77.0101 58.4252 84.4723 54.6941C86.9886 53.2191 90.1991 52.1778 92.0212 50.0086C95.4052 55.5618 101.219 57.2104 106.425 52.872C108.768 55.8221 112.586 57.9914 116.403 56.8634C121.349 55.4751 125.948 52.6117 129.853 49.3144C129.506 52.1778 128.378 54.9544 128.204 57.8178C128.291 59.0326 129.332 60.0738 130.113 60.8548C131.241 61.9828 132.542 63.024 134.191 63.2843C135.753 62.8504 134.625 58.512 134.625 57.2104C134.538 56.4295 134.451 55.6486 134.451 54.9544C134.451 54.5206 134.451 54.0868 134.451 53.7397C134.451 51.744 134.538 49.8351 134.798 47.8394C134.625 49.2277 137.228 50.3557 138.182 50.9631C140.872 52.7852 143.302 55.128 146.339 56.3428C149.376 57.5575 152.76 57.9914 156.057 57.9046C156.664 57.9046 157.185 57.9046 157.792 57.8178C157.879 57.8178 158.053 57.8178 158.139 57.8178C158.747 62.7637 163.606 67.2757 168.639 67.7963C171.328 67.7963 174.105 67.8831 176.448 66.3212C178.964 64.8461 181.22 63.024 183.389 60.9415C185.211 59.3797 186.86 57.5575 188.509 55.6486C189.29 54.9544 190.071 54.1735 190.765 53.4794C192.587 53.4794 194.409 53.4794 196.318 53.3926C199.528 53.2191 202.826 52.6984 205.949 51.744C209.247 53.6529 213.151 51.5704 215.234 48.7938C217.837 52.4381 222.088 55.9957 226.861 54.9544C233.368 52.872 237.533 46.6246 237.88 39.9434C238.488 40.464 239.095 41.0714 239.703 41.5052C240.31 42.0258 241.004 42.3729 241.698 42.72C238.054 48.0997 238.835 54.0868 244.128 57.9046C245.863 59.4664 248.119 60.4209 250.375 60.8548C251.33 61.3754 252.197 61.8092 253.065 62.2431C254.106 62.8504 255.147 61.9828 255.755 61.1151C255.755 60.6812 255.408 59.9871 255.061 59.5532ZM84.3855 48.8806C83.6914 49.0541 82.9972 49.0541 82.2163 48.9674C82.2163 44.5421 87.1621 41.7655 90.98 40.9846C89.852 44.1951 87.0754 46.8849 84.3855 48.8806ZM134.712 33.1754C134.451 32.9151 134.538 32.2209 134.538 31.8738C134.538 31.44 134.538 30.9194 134.625 30.4855C134.798 29.4443 135.146 28.4898 135.753 27.7089C135.666 27.7957 135.84 28.2295 135.84 28.4031C135.926 28.6634 135.926 28.9237 135.926 29.184C135.926 29.7046 135.753 30.312 135.579 30.8326C135.406 31.2664 135.319 31.6135 135.146 31.9606C135.059 32.1341 134.972 32.3944 134.885 32.568C134.885 32.8283 134.885 33.0886 134.712 33.1754ZM173.237 59.3797C172.89 59.5532 172.456 59.64 172.109 59.7268C171.675 59.8136 171.328 59.9871 170.895 60.0738C170.114 60.2474 169.246 60.4209 168.378 60.5077C167.51 60.5944 166.73 60.5944 165.862 60.5077C164.994 60.4209 164.127 60.1606 163.346 59.8135C163.172 59.7268 162.999 59.64 162.825 59.5532C162.651 59.3797 162.651 59.1194 162.651 58.9458C162.651 58.7723 162.651 58.5988 162.651 58.4252C162.651 58.2517 162.651 58.0781 162.651 57.9046C162.651 57.4708 162.738 57.1237 162.912 56.7766C162.999 56.6031 162.999 56.5163 163.085 56.3428C163.519 55.6486 163.953 55.2148 164.734 54.8677C167.163 53.5661 169.767 53.1323 172.456 53.0455C172.543 53.1323 172.717 53.1323 172.803 53.2191C172.977 53.3058 173.064 53.2191 173.064 53.0455C176.187 53.0455 179.311 53.4794 182.348 53.7397C179.658 55.9957 176.621 58.0781 173.237 59.3797ZM191.372 40.8111C189.984 44.1951 187.467 46.8849 184.778 49.4012C184.517 49.488 184.257 49.5748 183.997 49.5748C183.823 49.5748 183.736 49.6615 183.563 49.6615C179.832 49.5748 176.101 49.4012 172.283 49.3144C172.196 49.3144 172.023 49.3144 171.936 49.2277C171.849 47.1452 172.37 44.8024 172.37 42.8068C172.456 41.1581 172.63 39.5963 172.803 37.9477C178.964 35.3446 185.819 33.0886 192.5 34.5637C192.587 34.9107 192.674 35.2578 192.674 35.6049C192.413 37.3403 191.979 39.0757 191.372 40.8111ZM210.027 43.7612C208.292 45.0628 206.383 46.1908 204.301 47.0584C205.255 44.8892 207.338 43.4141 209.507 42.5464C210.461 42.1994 211.503 41.9391 212.457 41.7655C211.763 42.4597 210.895 43.1538 210.027 43.7612ZM252.371 57.4708C252.371 57.384 252.371 57.384 252.371 57.4708C252.458 57.5575 252.544 57.5575 252.544 57.6443C252.544 57.5575 252.458 57.4708 252.371 57.4708Z" fill="#35DCC8"></path></svg>
+      <h1>Help Us Understand <em>Your</em> Needs</h1>
+      <p class="subtitle">Share your feedback and receive a $50 gift card</p>
+    </header>
+
+    <div class="gift-card-banner">
+      Complete this survey and receive a FREE $50 gift card!
+    </div>
+
+    <div id="validation-error" class="validation-error">
+      Please answer all required questions before submitting.
+    </div>
+
+    <form id="survey-form" action="https://formspree.io/f/xqedwljr" method="POST">
+
+      <!-- Section 1: Basic Fit -->
+      <div class="section">
+        <h2 class="section-title" data-step="1">Basic Fit</h2>
+
+        <div class="question" data-required="true" id="q-role">
+          <label class="question-label">What best describes your role?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="role" value="Product Marketing"><span>Product Marketing</span></label>
+            <label class="option"><input type="radio" name="role" value="Growth / User Acquisition"><span>Growth / User Acquisition</span></label>
+            <label class="option"><input type="radio" name="role" value="Product Manager"><span>Product Manager</span></label>
+            <label class="option"><input type="radio" name="role" value="Creative / Brand"><span>Creative / Brand</span></label>
+            <label class="option"><input type="radio" name="role" value="Lifecycle / CRM"><span>Lifecycle / CRM</span></label>
+            <label class="option"><input type="radio" name="role" value="Localization / International"><span>Localization / International</span></label>
+            <label class="option"><input type="radio" name="role" value="App Store Optimization (ASO)"><span>App Store Optimization (ASO)</span></label>
+            <label class="option"><input type="radio" name="role" value="Other"><span>Other</span></label>
+          </div>
+          <input type="text" name="role_other" class="other-input" id="role-other" placeholder="Please specify your role">
+          <p class="error-message">Please select your role</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-company-size">
+          <label class="question-label">What is your company size?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="company_size" value="1-10"><span>1-10</span></label>
+            <label class="option"><input type="radio" name="company_size" value="11-50"><span>11-50</span></label>
+            <label class="option"><input type="radio" name="company_size" value="51-200"><span>51-200</span></label>
+            <label class="option"><input type="radio" name="company_size" value="201-1000"><span>201-1,000</span></label>
+            <label class="option"><input type="radio" name="company_size" value="1001+"><span>1,001+</span></label>
+          </div>
+          <p class="error-message">Please select your company size</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-mobile-app">
+          <label class="question-label">Do you currently have a mobile app (iOS and/or Android)?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="mobile_app" value="Yes, both iOS and Android"><span>Yes, both iOS and Android</span></label>
+            <label class="option"><input type="radio" name="mobile_app" value="Yes, iOS only"><span>Yes, iOS only</span></label>
+            <label class="option"><input type="radio" name="mobile_app" value="Yes, Android only"><span>Yes, Android only</span></label>
+            <label class="option"><input type="radio" name="mobile_app" value="No (web-only)"><span>No (web-only)</span></label>
+            <label class="option"><input type="radio" name="mobile_app" value="App is in development"><span>App is in development</span></label>
+          </div>
+          <p class="error-message">Please select an option</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-markets">
+          <label class="question-label">About how many active markets/languages do you support today?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="markets_languages" value="1"><span>1</span></label>
+            <label class="option"><input type="radio" name="markets_languages" value="2-5"><span>2-5</span></label>
+            <label class="option"><input type="radio" name="markets_languages" value="6-15"><span>6-15</span></label>
+            <label class="option"><input type="radio" name="markets_languages" value="16-30"><span>16-30</span></label>
+            <label class="option"><input type="radio" name="markets_languages" value="31+"><span>31+</span></label>
+          </div>
+          <p class="error-message">Please select the number of markets/languages</p>
+        </div>
+      </div>
+
+      <!-- Section 2: Pain / Need Discovery -->
+      <div class="section">
+        <h2 class="section-title" data-step="2">Pain &amp; Need Discovery</h2>
+
+        <div class="question" data-required="true" id="q-priorities">
+          <label class="question-label">Which of these are active priorities for your team in the next 6 months?<span class="required">*</span></label>
+          <p class="hint">Select all that apply</p>
+          <div class="options">
+            <label class="option"><input type="checkbox" name="priorities" value="App Store / Play Store screenshot refreshes"><span>App Store / Play Store screenshot refreshes</span></label>
+            <label class="option"><input type="checkbox" name="priorities" value="App preview videos"><span>App preview videos</span></label>
+            <label class="option"><input type="checkbox" name="priorities" value="App Store / Play Store event creatives"><span>App Store / Play Store event creatives</span></label>
+            <label class="option"><input type="checkbox" name="priorities" value="In-app promotion visuals"><span>In-app promotion visuals (feature banners, upsell, announcements)</span></label>
+            <label class="option"><input type="checkbox" name="priorities" value="Web / landing page creative support"><span>Web / landing page creative support</span></label>
+            <label class="option"><input type="checkbox" name="priorities" value="Multi-market localization of visual assets"><span>Multi-market localization of visual assets</span></label>
+            <label class="option"><input type="checkbox" name="priorities" value="Creative QA across devices / languages"><span>Creative QA across devices / languages</span></label>
+            <label class="option"><input type="checkbox" name="priorities" value="Building or cleaning up a visual design system"><span>Building or cleaning up a visual design system</span></label>
+            <label class="option"><input type="checkbox" name="priorities" value="Faster creative turnaround / production support"><span>Faster creative turnaround / production support</span></label>
+            <label class="option"><input type="checkbox" name="priorities" value="None of the above"><span>None of the above</span></label>
+          </div>
+          <p class="error-message">Please select at least one option</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-bottlenecks">
+          <label class="question-label">Where do visual design requests most often get stuck today?<span class="required">*</span></label>
+          <p class="hint">Select up to 2</p>
+          <div class="options">
+            <label class="option"><input type="checkbox" name="bottlenecks" value="Not enough internal design bandwidth"><span>Not enough internal design bandwidth</span></label>
+            <label class="option"><input type="checkbox" name="bottlenecks" value="Slow turnaround from agency/freelancers"><span>Slow turnaround from agency/freelancers</span></label>
+            <label class="option"><input type="checkbox" name="bottlenecks" value="Localization takes too long"><span>Localization takes too long</span></label>
+            <label class="option"><input type="checkbox" name="bottlenecks" value="QA issues"><span>QA issues (cropping, truncation, wrong language, broken layouts)</span></label>
+            <label class="option"><input type="checkbox" name="bottlenecks" value="Too many ad hoc requests / no process"><span>Too many ad hoc requests / no process</span></label>
+            <label class="option"><input type="checkbox" name="bottlenecks" value="Brand consistency across markets"><span>Brand consistency across markets</span></label>
+            <label class="option"><input type="checkbox" name="bottlenecks" value="Stakeholder approvals / feedback cycles"><span>Stakeholder approvals / feedback cycles</span></label>
+            <label class="option"><input type="checkbox" name="bottlenecks" value="We're not currently bottlenecked"><span>We're not currently bottlenecked</span></label>
+          </div>
+          <p class="error-message">Please select at least one option (up to 2)</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-update-frequency">
+          <label class="question-label">How often do you ship or update visual assets for app or web?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="update_frequency" value="Weekly"><span>Weekly</span></label>
+            <label class="option"><input type="radio" name="update_frequency" value="2-3x/month"><span>2-3x/month</span></label>
+            <label class="option"><input type="radio" name="update_frequency" value="Monthly"><span>Monthly</span></label>
+            <label class="option"><input type="radio" name="update_frequency" value="Quarterly"><span>Quarterly</span></label>
+            <label class="option"><input type="radio" name="update_frequency" value="Less often / as needed"><span>Less often / as needed</span></label>
+          </div>
+          <p class="error-message">Please select an option</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-asset-handling">
+          <label class="question-label">How are app store assets and in-app promotional visuals handled today?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="asset_handling" value="Fully in-house design team"><span>Fully in-house design team</span></label>
+            <label class="option"><input type="radio" name="asset_handling" value="Mix of in-house + freelancers"><span>Mix of in-house + freelancers</span></label>
+            <label class="option"><input type="radio" name="asset_handling" value="Mix of in-house + agency"><span>Mix of in-house + agency</span></label>
+            <label class="option"><input type="radio" name="asset_handling" value="Mostly agency"><span>Mostly agency</span></label>
+            <label class="option"><input type="radio" name="asset_handling" value="Mostly freelancers"><span>Mostly freelancers</span></label>
+            <label class="option"><input type="radio" name="asset_handling" value="No dedicated process yet"><span>No dedicated process yet</span></label>
+          </div>
+          <p class="error-message">Please select an option</p>
+        </div>
+      </div>
+
+      <!-- Section 3: In-app Event / Optimization -->
+      <div class="section">
+        <h2 class="section-title" data-step="3">App Store Optimization</h2>
+
+        <div class="question" data-required="true" id="q-testing">
+          <label class="question-label">Do you currently test or iterate on App Store / Play Store listing creatives?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="creative_testing" value="Yes, regularly (ongoing testing)"><span>Yes, regularly (ongoing testing)</span></label>
+            <label class="option"><input type="radio" name="creative_testing" value="Sometimes (campaign-based)"><span>Sometimes (campaign-based)</span></label>
+            <label class="option"><input type="radio" name="creative_testing" value="Rarely"><span>Rarely</span></label>
+            <label class="option"><input type="radio" name="creative_testing" value="Not currently, but we want to"><span>Not currently, but we want to</span></label>
+            <label class="option"><input type="radio" name="creative_testing" value="Not a priority"><span>Not a priority</span></label>
+          </div>
+          <p class="error-message">Please select an option</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-storefront-assets">
+          <label class="question-label">Which storefront assets do you update most often?<span class="required">*</span></label>
+          <p class="hint">Select all that apply</p>
+          <div class="options">
+            <label class="option"><input type="checkbox" name="storefront_assets" value="Screenshot sets"><span>Screenshot sets</span></label>
+            <label class="option"><input type="checkbox" name="storefront_assets" value="Screenshot order"><span>Screenshot order</span></label>
+            <label class="option"><input type="checkbox" name="storefront_assets" value="App preview videos"><span>App preview videos</span></label>
+            <label class="option"><input type="checkbox" name="storefront_assets" value="Event creatives (App Store / Play Store)"><span>Event creatives (App Store / Play Store)</span></label>
+            <label class="option"><input type="checkbox" name="storefront_assets" value="Promo text / captions"><span>Promo text / captions</span></label>
+            <label class="option"><input type="checkbox" name="storefront_assets" value="Featured images / icons"><span>Featured images / icons</span></label>
+            <label class="option"><input type="checkbox" name="storefront_assets" value="We don't update these often"><span>We don't update these often</span></label>
+          </div>
+          <p class="error-message">Please select at least one option</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-biggest-impact">
+          <label class="question-label">What would make the biggest impact for your team right now?<span class="required">*</span></label>
+          <p class="hint">Pick one</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="biggest_impact" value="More installs / better store conversion"><span>More installs / better store conversion</span></label>
+            <label class="option"><input type="radio" name="biggest_impact" value="Faster turnaround for creative production"><span>Faster turnaround for creative production</span></label>
+            <label class="option"><input type="radio" name="biggest_impact" value="Better localization quality across markets"><span>Better localization quality across markets</span></label>
+            <label class="option"><input type="radio" name="biggest_impact" value="Better in-app engagement / feature adoption"><span>Better in-app engagement / feature adoption</span></label>
+            <label class="option"><input type="radio" name="biggest_impact" value="More consistent on-brand visuals"><span>More consistent on-brand visuals</span></label>
+            <label class="option"><input type="radio" name="biggest_impact" value="Lower workload on internal team"><span>Lower workload on internal team</span></label>
+          </div>
+          <p class="error-message">Please select an option</p>
+        </div>
+      </div>
+
+      <!-- Section 4: Localization -->
+      <div class="section">
+        <h2 class="section-title" data-step="4">Localization</h2>
+
+        <div class="question" data-required="true" id="q-localization-challenges">
+          <label class="question-label">Which localization challenges apply to your team today?<span class="required">*</span></label>
+          <p class="hint">Select all that apply</p>
+          <div class="options">
+            <label class="option"><input type="checkbox" name="localization_challenges" value="Translation is fine, but visuals don't feel local"><span>Translation is fine, but visuals don't feel local</span></label>
+            <label class="option"><input type="checkbox" name="localization_challenges" value="Text truncation breaks layouts"><span>Text truncation breaks layouts</span></label>
+            <label class="option"><input type="checkbox" name="localization_challenges" value="RTL support issues"><span>RTL support issues</span></label>
+            <label class="option"><input type="checkbox" name="localization_challenges" value="QA is inconsistent across markets"><span>QA is inconsistent across markets</span></label>
+            <label class="option"><input type="checkbox" name="localization_challenges" value="Too many versions/variants to manage"><span>Too many versions/variants to manage</span></label>
+            <label class="option"><input type="checkbox" name="localization_challenges" value="Brand consistency drifts by region"><span>Brand consistency drifts by region</span></label>
+            <label class="option"><input type="checkbox" name="localization_challenges" value="We are not localizing yet"><span>We are not localizing yet</span></label>
+          </div>
+          <p class="error-message">Please select at least one option</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-localized-variants">
+          <label class="question-label">How many localized visual variants do you typically need per campaign or launch?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="localized_variants" value="1-5"><span>1-5</span></label>
+            <label class="option"><input type="radio" name="localized_variants" value="6-15"><span>6-15</span></label>
+            <label class="option"><input type="radio" name="localized_variants" value="16-30"><span>16-30</span></label>
+            <label class="option"><input type="radio" name="localized_variants" value="31-50"><span>31-50</span></label>
+            <label class="option"><input type="radio" name="localized_variants" value="50+"><span>50+</span></label>
+          </div>
+          <p class="error-message">Please select an option</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-qa-confidence">
+          <label class="question-label">How confident are you in your current localization QA process?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="qa_confidence" value="Very confident"><span>Very confident</span></label>
+            <label class="option"><input type="radio" name="qa_confidence" value="Somewhat confident"><span>Somewhat confident</span></label>
+            <label class="option"><input type="radio" name="qa_confidence" value="Mixed / inconsistent"><span>Mixed / inconsistent</span></label>
+            <label class="option"><input type="radio" name="qa_confidence" value="Low confidence"><span>Low confidence</span></label>
+            <label class="option"><input type="radio" name="qa_confidence" value="We don't have a defined QA process"><span>We don't have a defined QA process</span></label>
+          </div>
+          <p class="error-message">Please select an option</p>
+        </div>
+      </div>
+
+      <!-- Section 5: Budget + Timing -->
+      <div class="section">
+        <h2 class="section-title" data-step="5">Budget &amp; Timing</h2>
+
+        <div class="question" data-required="true" id="q-evaluation-timing">
+          <label class="question-label">If you found a design partner that could deliver faster and stay on-brand globally, when would you realistically evaluate them?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="evaluation_timing" value="ASAP (this month)"><span>ASAP (this month)</span></label>
+            <label class="option"><input type="radio" name="evaluation_timing" value="Next 1-2 months"><span>Next 1-2 months</span></label>
+            <label class="option"><input type="radio" name="evaluation_timing" value="This quarter"><span>This quarter</span></label>
+            <label class="option"><input type="radio" name="evaluation_timing" value="Next quarter"><span>Next quarter</span></label>
+            <label class="option"><input type="radio" name="evaluation_timing" value="Just researching for now"><span>Just researching for now</span></label>
+          </div>
+          <p class="error-message">Please select an option</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-monthly-spend">
+          <label class="question-label">What's the typical monthly spend range for external creative/design support (if any)?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="monthly_spend" value="$0 (no external spend)"><span>$0 (no external spend)</span></label>
+            <label class="option"><input type="radio" name="monthly_spend" value="Under $2,500/mo"><span>Under $2,500/mo</span></label>
+            <label class="option"><input type="radio" name="monthly_spend" value="$2,500-$5,000/mo"><span>$2,500-$5,000/mo</span></label>
+            <label class="option"><input type="radio" name="monthly_spend" value="$5,000-$10,000/mo"><span>$5,000-$10,000/mo</span></label>
+            <label class="option"><input type="radio" name="monthly_spend" value="$10,000+/mo"><span>$10,000+/mo</span></label>
+            <label class="option"><input type="radio" name="monthly_spend" value="Not sure / not my area"><span>Not sure / not my area</span></label>
+          </div>
+          <p class="error-message">Please select an option</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-decision-makers">
+          <label class="question-label">Who is usually involved in choosing a creative/design partner?<span class="required">*</span></label>
+          <p class="hint">Select all that apply</p>
+          <div class="options">
+            <label class="option"><input type="checkbox" name="decision_makers" value="Me"><span>Me</span></label>
+            <label class="option"><input type="checkbox" name="decision_makers" value="Product Marketing"><span>Product Marketing</span></label>
+            <label class="option"><input type="checkbox" name="decision_makers" value="Growth / UA"><span>Growth / UA</span></label>
+            <label class="option"><input type="checkbox" name="decision_makers" value="Creative Director / Brand"><span>Creative Director / Brand</span></label>
+            <label class="option"><input type="checkbox" name="decision_makers" value="Product team"><span>Product team</span></label>
+            <label class="option"><input type="checkbox" name="decision_makers" value="Procurement / Operations"><span>Procurement / Operations</span></label>
+            <label class="option"><input type="checkbox" name="decision_makers" value="Executive leadership"><span>Executive leadership</span></label>
+            <label class="option"><input type="checkbox" name="decision_makers" value="No one - not relevant right now"><span>No one - not relevant right now</span></label>
+          </div>
+          <p class="error-message">Please select at least one option</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-research-call">
+          <label class="question-label">Would you be open to a short paid research call (20-30 min, additional $50 gift card) if your responses are a fit?<span class="required">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="research_call" value="Yes"><span>Yes</span></label>
+            <label class="option"><input type="radio" name="research_call" value="Maybe"><span>Maybe</span></label>
+            <label class="option"><input type="radio" name="research_call" value="No"><span>No</span></label>
+          </div>
+          <p class="error-message">Please select an option</p>
+        </div>
+      </div>
+
+      <!-- Section 6: Contact -->
+      <div class="section">
+        <h2 class="section-title" data-step="6">Contact Information</h2>
+
+        <div class="question" data-required="true" id="q-email">
+          <label class="question-label">Work email<span class="required">*</span></label>
+          <input type="email" name="email" placeholder="you@company.com" required>
+          <p class="error-message">Please enter your work email</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-first-name">
+          <label class="question-label">First name<span class="required">*</span></label>
+          <input type="text" name="first_name" placeholder="Your first name" required>
+          <p class="error-message">Please enter your first name</p>
+        </div>
+
+        <div class="question" data-required="true" id="q-company-name">
+          <label class="question-label">Company name<span class="required">*</span></label>
+          <input type="text" name="company_name" placeholder="Your company" required>
+          <p class="error-message">Please enter your company name</p>
+        </div>
+
+        <div class="question" data-required="false" id="q-anything-else">
+          <label class="question-label">Anything else you want us to know about your design / localization workflow? (optional)</label>
+          <textarea name="additional_info" placeholder="Share any additional context..."></textarea>
+        </div>
+      </div>
+
+      <div class="submit-section">
+        <button type="submit" class="submit-btn">Submit &amp; Claim Your $50 Gift Card</button>
+      </div>
+    </form>
+
+    <footer>
+      <p>&copy; 2026 Snack Bar. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('survey-form');
+      const validationError = document.getElementById('validation-error');
+
+      // Handle "Other" option for role
+      const roleOther = document.getElementById('role-other');
+      const roleRadios = document.querySelectorAll('input[name="role"]');
+      roleRadios.forEach(radio => {
+        radio.addEventListener('change', function() {
+          if (this.value === 'Other') {
+            roleOther.classList.add('visible');
+            roleOther.required = true;
+          } else {
+            roleOther.classList.remove('visible');
+            roleOther.required = false;
+            roleOther.value = '';
+          }
+        });
+      });
+
+      // Handle option selection styling
+      document.querySelectorAll('.option input').forEach(input => {
+        input.addEventListener('change', function() {
+          const optionsContainer = this.closest('.options');
+          const isRadio = this.type === 'radio';
+
+          if (isRadio) {
+            optionsContainer.querySelectorAll('.option').forEach(opt => {
+              opt.classList.remove('selected');
+            });
+          }
+
+          if (this.checked) {
+            this.closest('.option').classList.add('selected');
+          } else {
+            this.closest('.option').classList.remove('selected');
+          }
+
+          // Clear error state when user makes a selection
+          const question = this.closest('.question');
+          if (question) {
+            question.classList.remove('error');
+          }
+        });
+      });
+
+      // Clear error on text input
+      document.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach(input => {
+        input.addEventListener('input', function() {
+          const question = this.closest('.question');
+          if (question && this.value.trim()) {
+            question.classList.remove('error');
+          }
+        });
+      });
+
+      // Limit bottlenecks to 2 selections
+      const bottleneckCheckboxes = document.querySelectorAll('input[name="bottlenecks"]');
+      bottleneckCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+          const checked = document.querySelectorAll('input[name="bottlenecks"]:checked');
+          if (checked.length > 2) {
+            this.checked = false;
+            this.closest('.option').classList.remove('selected');
+          }
+        });
+      });
+
+      // Form validation
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        let isValid = true;
+        let firstError = null;
+
+        // Clear all previous errors
+        document.querySelectorAll('.question.error').forEach(q => {
+          q.classList.remove('error');
+        });
+
+        // Get all required questions
+        const requiredQuestions = document.querySelectorAll('.question[data-required="true"]');
+
+        requiredQuestions.forEach(question => {
+          const questionId = question.id;
+          let hasAnswer = false;
+
+          // Check radio buttons
+          const radios = question.querySelectorAll('input[type="radio"]');
+          if (radios.length > 0) {
+            hasAnswer = Array.from(radios).some(r => r.checked);
+
+            // If "Other" is selected for role, check if text is filled
+            if (questionId === 'q-role' && hasAnswer) {
+              const selectedRadio = question.querySelector('input[type="radio"]:checked');
+              if (selectedRadio && selectedRadio.value === 'Other') {
+                const otherInput = document.getElementById('role-other');
+                if (!otherInput.value.trim()) {
+                  hasAnswer = false;
+                }
+              }
+            }
+          }
+
+          // Check checkboxes
+          const checkboxes = question.querySelectorAll('input[type="checkbox"]');
+          if (checkboxes.length > 0) {
+            hasAnswer = Array.from(checkboxes).some(c => c.checked);
+          }
+
+          // Check text/email inputs
+          const textInput = question.querySelector('input[type="text"], input[type="email"]');
+          if (textInput && radios.length === 0 && checkboxes.length === 0) {
+            hasAnswer = textInput.value.trim() !== '';
+          }
+
+          if (!hasAnswer) {
+            isValid = false;
+            question.classList.add('error');
+            if (!firstError) {
+              firstError = question;
+            }
+          }
+        });
+
+        if (!isValid) {
+          validationError.classList.add('visible');
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } else {
+          validationError.classList.remove('visible');
+          form.submit();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
